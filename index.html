@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Sign-Up Form | Web Technologies Assignment 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">University of Management and Technology</p>
+      <h1>Roll number: s2023266146</h1>
+      <h1>Name: Javeria Ahmad</h1>
+      <h2>Admission Sign-Up Form</h2>
+      <p class="intro">Web Technologies — Assignment 2 · Fall 2026</p>
+    </header>
+
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Applicant details</p>
+          <h2 id="form-title">Application form</h2>
+        </div>
+        <span class="required-note">* Required fields</span>
+      </div>
+
+      <form id="admissionForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name <span>*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan" aria-describedby="fullNameError">
+            <small class="error" id="fullNameError"></small>
+          </div>
+
+          <div class="field">
+            <label for="rollNumber">Roll number <span>*</span></label>
+            <input id="rollNumber" name="rollNumber" type="text" inputmode="numeric" placeholder="Digits only" aria-describedby="rollNumberError">
+            <small class="error" id="rollNumberError"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span>*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="student@example.com" aria-describedby="emailError">
+            <small class="error" id="emailError"></small>
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile number <span>*</span></label>
+            <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="11" placeholder="03001234567" aria-describedby="mobileError">
+            <small class="error" id="mobileError"></small>
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth <span>*</span></label>
+            <input id="dob" name="dob" type="date" aria-describedby="dobError">
+            <small class="error" id="dobError"></small>
+          </div>
+
+          <div class="field">
+            <label for="course">Course <span>*</span></label>
+            <select id="course" name="course" aria-describedby="courseError">
+              <option value="">Choose a course</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+              <option value="Cyber Security">Cyber Security</option>
+            </select>
+            <small class="error" id="courseError"></small>
+          </div>
+
+          <fieldset class="field fieldset">
+            <legend>Gender <span>*</span></legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="gender" value="Male"> Male</label>
+              <label class="choice"><input type="radio" name="gender" value="Female"> Female</label>
+              <label class="choice"><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+            <small class="error" id="genderError"></small>
+          </fieldset>
+
+          <fieldset class="field fieldset">
+            <legend>Interests or subjects <span>*</span></legend>
+            <div class="choice-row wrap">
+              <label class="choice"><input type="checkbox" name="interests" value="Web Development"> Web Development</label>
+              <label class="choice"><input type="checkbox" name="interests" value="Artificial Intelligence"> Artificial Intelligence</label>
+              <label class="choice"><input type="checkbox" name="interests" value="Databases"> Databases</label>
+              <label class="choice"><input type="checkbox" name="interests" value="Cyber Security"> Cyber Security</label>
+            </div>
+            <small class="error" id="interestsError"></small>
+          </fieldset>
+
+          <div class="field full-width">
+            <label for="address">Address or statement of purpose <span>*</span></label>
+            <textarea id="address" name="address" rows="4" placeholder="Enter a fictional address or a statement of purpose (at least 20 characters)." aria-describedby="addressError"></textarea>
+            <small class="error" id="addressError"></small>
+          </div>
+
+          <div class="field">
+            <label for="password">Password <span>*</span></label>
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" aria-describedby="passwordError">
+            <small class="error" id="passwordError"></small>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password <span>*</span></label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password" aria-describedby="confirmPasswordError">
+            <small class="error" id="confirmPasswordError"></small>
+          </div>
+
+          <div class="field full-width terms-field">
+            <label class="choice terms-choice">
+              <input id="terms" name="terms" type="checkbox">
+              <span>I agree to the terms and conditions <span>*</span></span>
+            </label>
+            <small class="error" id="termsError"></small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" id="submitButton" type="submit">Submit application</button>
+          <button class="button button-secondary" type="reset">Reset form</button>
+        </div>
+        <p class="privacy-note">Use fictional contact details and a fictional password for this assignment. Only the name and roll number above should be real.</p>
+      </form>
+    </section>
+
+    <section class="result-card" id="resultSection" aria-live="polite" hidden>
+      <div id="statusMessage" class="status-message"></div>
+      <h2>Server JSON response</h2>
+      <p class="result-description">This is the response returned by JSONPlaceholder after the POST request.</p>
+      <pre id="jsonResponse">{}</pre>
+    </section>
+
+    <footer>
+      <p>HTML provides the form structure · CSS controls the appearance · JavaScript validates and sends the request.</p>
+      <p class="footer-small">Demo endpoint: jsonplaceholder.typicode.com/posts</p>
+    </footer>
+  </main>
+</body>
+</html>
